@@ -17,8 +17,6 @@ router.post('/subscribe', async (req, res) => {
 
 
     const existingSubscription = await Subscription.findOne({ email, projectName });
-    console.log(existingSubscription);
-    
     if (existingSubscription) {
       return res.status(409).json({
         success: false,
